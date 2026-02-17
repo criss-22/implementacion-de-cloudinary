@@ -1,32 +1,50 @@
 const CLOUD_NAME = "detobrki3";
 const PRESET = "preset_5C";
-let filtro = ""; 
+
+let filtroSeleccionado = "";
+const imagen = document.getElementById('imagen');
+const fileInput = document.getElementById('fileInput');
+const btnSubir = document.getElementById('btnSubir');
+const spinner = document.getElementById('spinner');
+const textoBtn = document.getElementById('textoBtn');
 
 const previsualizar = () => {
-    const file = document.getElementById('fileInput').files[0];
-    if (file) {
-        document.getElementById('imagen').src = URL.createObjectURL(file);
-        document.getElementById('imagen').style.display = 'inline-block';
+    const archivo = fileInput.files[0];
+    if (archivo) {
+        imagen.src = URL.createObjectURL(archivo);
+        imagen.style.display = 'block';
+        document.getElementById('textoGuia').style.display = 'none';
+        
+        ajustarDimensiones(false);
     }
 }
 
-const seleccionarFiltro = (f, id, css) => {
-    filtro = f;
-    const img = document.getElementById('imagen');
-    img.style.filter = css;
-    img.style.borderRadius = (f === 'r_max') ? "50%" : "8px";
+const ajustarDimensiones = (esCircular, estiloCSS = 'none') => {
+    imagen.style.filter = estiloCSS;
+    imagen.style.width = "250px";
+    imagen.style.height = "250px";
+    imagen.style.objectFit = esCircular ? "cover" : "contain";
+    imagen.style.borderRadius = esCircular ? "50%" : "8px";
+}
 
-    document.querySelectorAll('.btn-transform').forEach(b => b.className = 'btn btn-secondary btn-sm btn-transform');
-    document.getElementById(id).className = 'btn btn-primary btn-sm btn-transform';
+const seleccionarFiltro = (filtro, idBtn, estiloCSS) => {
+    filtroSeleccionado = filtro;
+    
+    ajustarDimensiones(filtro.includes('r_max'), estiloCSS);
+
+    document.querySelectorAll('.btn-transform').forEach(b => {
+        b.className = (b.id === 'btnOri') ? 'btn btn-danger btn-sm btn-transform' : 'btn btn-secondary btn-sm btn-transform';
+    });
+    document.getElementById(idBtn).className = 'btn btn-primary btn-sm btn-transform';
 }
 
 const subirImagen = () => {
-    const foto = document.getElementById('fileInput').files[0];
-    if (!foto) return alert("Elige una imagen");
+    const foto = fileInput.files[0];
+    if (!foto) return alert("Selecciona una imagen primero");
 
-    const btn = document.getElementById('btnSubir');
-    btn.disabled = true;
-    btn.innerText = "Subiendo...";
+    btnSubir.disabled = true;
+    spinner.classList.remove('d-none');
+    textoBtn.innerText = " Subiendo...";
 
     const formData = new FormData();
     formData.append('file', foto);
@@ -36,17 +54,26 @@ const subirImagen = () => {
         method: 'POST',
         body: formData
     })
-    .then(r => r.ok ? r.json() : Promise.reject("Fallo en la red. Intente de nuevo"))
-    .then(data => {
-        alert("Imagen subida correctamente");
-        const url = filtro ? data.secure_url.replace("/upload/", `/upload/${filtro}/`) : data.secure_url;
-        
-        document.getElementById('imagen').style.filter = "none";
-        document.getElementById('imagen').src = url;
+    .then(respuesta => {
+        if (!respuesta.ok) throw new Error("Error en la subida");
+        return respuesta.json();
     })
-    .catch(e => alert("Error: " + e))
+    .then(data => {
+        alert("¡Imagen Subida exitosa!");
+        let urlFinal = data.secure_url;
+        
+        if (filtroSeleccionado !== "") {
+            urlFinal = data.secure_url.replace("/upload/", `/upload/${filtroSeleccionado}/`);
+        }
+
+        imagen.style.filter = "none";
+        imagen.src = urlFinal;
+        console.log("URL Final:", urlFinal);
+    })
+    .catch(error => alert("Error: " + error.message))
     .finally(() => {
-        btn.disabled = false;
-        btn.innerText = "Subir a Cloudinary";
+        btnSubir.disabled = false;
+        spinner.classList.add('d-none');
+        textoBtn.innerText = "Subir a Cloudinary";
     });
 }
