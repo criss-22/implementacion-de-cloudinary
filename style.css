@@ -1,0 +1,36 @@
+
+body {
+    background-color: #1a1d20;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.upload-container {
+    border: 2px dashed #495057;
+    background-color: #212529;
+    transition: all 0.3s ease;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-container:hover {
+    border-color: #0d6efd;
+    background-color: #2b3035;
+}
+
+#imagen {
+    max-width: 100%;
+    height: auto;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: filter 0.3s ease, border-radius 0.3s ease;
+}
+.btn-transform {
+    transition: transform 0.2s;
+}
+
+.btn-transform:active {
+    transform: scale(0.95);
+}

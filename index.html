@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clodibary</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="p-3 mb-2 bg-dark">
+    <header>
+        <nav class="navbar navbar-expand-lg bg-dark border-bottom border-body" data-bs-theme="dark">
+            <div class="container">
+
+                <h1 class="navbar-brand fw-bold"> <img src="./imagenes/uthhlogo.png" alt="Logo" width="40" height="40"
+                        class="d-inline-block align-text-top">
+                    Cristopher Osorio Morales</h1>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <ul class="nav nav-underline">
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="#">Inicio</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link " aria-current="page" href="./actividades.html">Actividades</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link " aria-current="page"
+                                    href="https://grupoctic.com/">Home-GrupoTics</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="https://github.com/criss-22">Github</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="Personal.html">Acerca de mí</a>
+                            </li>
+                        </ul>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+<main class="container text-center mt-5 text-white">
+    <h2 class="mb-4">Implementación de Almacenamiento Multimedia en la Nube</h2>
+
+    <div id="dropZone" onclick="document.getElementById('fileInput').click()" class="upload-container p-4 rounded mb-4">
+        <p id="textoGuia" class="m-0 text-white-50">Haz clic para seleccionar imagen</p>
+        <input type="file" id="fileInput" style="display: none;" accept="image/*" onchange="previsualizar()">
+        <img id="imagen" src="" class="mt-3 rounded" style="display:none; max-width: 300px;">
+    </div>
+
+    <div class="mb-4">
+        <div class="d-flex justify-content-center gap-2">
+            <button id="btnGris" onclick="seleccionarFiltro('e_grayscale', 'btnGris', 'grayscale(100%)')" class="btn btn-secondary btn-sm btn-transform">Blanco y Negro</button>
+            <button id="btnCirc" onclick="seleccionarFiltro('r_max', 'btnCirc', 'none')" class="btn btn-secondary btn-sm btn-transform">Bordes Redondeados</button>
+            <button id="btnSepia" onclick="seleccionarFiltro('e_sepia:85', 'btnSepia', 'sepia(85%)')" class="btn btn-secondary btn-sm btn-transform">Sepia</button>
+            <button id="btnOri" onclick="seleccionarFiltro('', 'btnOri', 'none')" class="btn btn-danger btn-sm btn-transform">Original</button>
+        </div>
+    </div>
+
+    <button id="btnSubir" onclick="subirImagen()" class="btn btn-primary btn-lg px-5">
+        Subir a Cloudinary
+    </button>
+</main>
+    <div class="container text-white">
+        <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
+            <div class="col-md-4 d-flex align-items-center">
+                <a href="/" class="mb-3 me-2 mb-md-0 text-white text-decoration-none lh-1" aria-label="Bootstrap">
+                    <svg class="bi" width="30" height="24" aria-hidden="true" fill="currentColor">
+                        <use xlink:href="#bootstrap"></use>
+                    </svg>
+                </a>
+                <span class="mb-3 mb-md-0 text-white">
+                    © 2025 Cristopher, OMC
+                </span>
+            </div>
+
+            <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
+                <li class="ms-3">
+                    <a class="text-white" href="https://www.instagram.com/fer.mvp_?igsh=ODlrdDE5OGhyMzll"
+                        aria-label="instagram">
+                        <i class="bi bi-instagram" style="font-size: 1.5rem;"></i>
+                    </a>
+                </li>
+                <li class="ms-3">
+                    <a class="text-white" href="https://www.facebook.com/cristopher.osorio.5872?mibextid=ZbWKwL"
+                        aria-label="Facebook">
+                        <i class="bi bi-facebook" style="font-size: 1.5rem;"></i>
+                    </a>
+                </li>
+            </ul>
+        </footer>
+    </div>
+
+    <script src="main.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
